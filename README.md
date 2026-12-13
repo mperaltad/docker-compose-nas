@@ -648,3 +648,17 @@ Replace:
 - `#LidSwitchIgnoreInhibited=yes` by `LidSwitchIgnoreInhibited=no`
 
 Then restart: `sudo service systemd-logind restart`
+
+## Hermes Agent
+
+This repo also hosts the Infrastructure-as-Code for Hermes Agent. The NAS is the target single active host; Hermes runs as a native source install managed by systemd, outside Docker Compose.
+
+See [`hermes/README.md`](hermes/README.md) for:
+
+- How Hermes is deployed on the NAS.
+- The Proxmox-to-NAS migration and cutover runbook.
+- Safe remote update procedures.
+- The `hermes-maintenance` skill.
+- Recovery checklists for `state.db` corruption.
+
+**Important:** do not run `hermes update` directly from the Telegram bot. Use the wrapper script in `hermes/update-hermes.sh` from an independent SSH shell instead.
