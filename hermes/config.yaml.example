@@ -1,0 +1,25 @@
+# Example Hermes configuration for the Proxmox NAS gateway host.
+# Copy/adapt the relevant sections into ~/.hermes/config.yaml and run:
+#   hermes config migrate
+
+updates:
+  # Always take a full zip backup of HERMES_HOME before pulling new code.
+  # This includes config, auth, sessions, skills, and pairing data.
+  pre_update_backup: full
+
+  # Keep local changes stashed and restored across non-interactive updates.
+  # Use 'discard' only on throwaway installs.
+  non_interactive_local_changes: stash
+
+gateway:
+  # Drain timeout before a forced restart. 30 minutes is the default.
+  restart_after_turn_timeout_seconds: 1800
+
+sessions:
+  # Advise about FTS storage optimization when state.db is large.
+  fts_optimize_notice: advise
+
+skills:
+  # Load the maintenance skill from this repo.
+  external_dirs:
+    - /path/to/docker-compose-nas/hermes/skill
